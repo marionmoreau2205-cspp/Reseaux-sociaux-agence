@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agence Moreau</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agence Moreau">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='256' r='240' fill='%23ffffff' stroke='%231B3A5C' stroke-width='8'/%3E%3Ccircle cx='256' cy='240' r='228' fill='%23ffffff' stroke='%231B3A5C' stroke-width='3'/%3E%3Ctext x='256' y='310' font-family='Georgia,serif' font-size='185' font-weight='400' fill='%231B3A5C' text-anchor='middle' letter-spacing='-4'%3EAM%3C/text%3E%3Ctext x='256' y='370' font-family='Arial,sans-serif' font-size='28' font-weight='300' fill='%231B3A5C' text-anchor='middle' letter-spacing='5'%3EAGENCE MOREAU%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23ffffff'/%3E%3Ccircle cx='256' cy='256' r='240' fill='%23ffffff' stroke='%231B3A5C' stroke-width='8'/%3E%3Ctext x='256' y='310' font-family='Georgia,serif' font-size='185' font-weight='400' fill='%231B3A5C' text-anchor='middle' letter-spacing='-4'%3EAM%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #F7F6F2;
+    color: #1a1a1a;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  header {
+    background: #1B3A5C;
+    color: #fff;
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  header p {
+    font-size: 13px;
+    opacity: 0.65;
+    margin-top: 4px;
+  }
+  .header-logo {
+    font-size: 12px;
+    text-align: right;
+    opacity: 0.6;
+    line-height: 1.5;
+  }
+
+  .legend-bar {
+    background: #EEF2F7;
+    border-bottom: 1px solid #dde3eb;
+    padding: 10px 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #555;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tabs-nav {
+    background: #fff;
+    border-bottom: 1.5px solid #dde3eb;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #777;
+    background: none;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: #1B3A5C; }
+  .tab-btn.active {
+    color: #1B3A5C;
+    border-bottom-color: #1B3A5C;
+  }
+
+  .tab-content { display: none; padding: 32px 40px 60px; max-width: 900px; }
+  .tab-content.active { display: block; }
+
+  .month-intro {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #dde3eb;
+  }
+  .month-intro strong { color: #1B3A5C; }
+
+  .post-card {
+    background: #fff;
+    border: 1px solid #dde3eb;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 12px;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .post-week {
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+  }
+  .post-title-head {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .cat-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cat-produit { background: #EDE9FB; color: #3C3289; }
+  .cat-conseil { background: #DFF3EC; color: #0B5E43; }
+  .cat-agence  { background: #FEF0D9; color: #7A4A08; }
+  .cat-actu    { background: #FDEEE8; color: #7A2E10; }
+
+  .post-author {
+    font-size: 12px;
+    color: #999;
+    padding: 0 18px 0;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .post-body {
+    padding: 16px 18px 18px;
+  }
+  .post-text {
+    width: 100%;
+    min-height: 180px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    padding: 12px 14px;
+    resize: vertical;
+    background: #FAFAF8;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .post-text:focus {
+    border-color: #1B3A5C;
+    background: #fff;
+  }
+
+  .post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+  }
+  .post-status {
+    font-size: 12px;
+    color: #aaa;
+    font-style: italic;
+  }
+  .post-status.done { color: #1D9E75; font-style: normal; font-weight: 500; }
+  .post-status.ready { color: #1B3A5C; font-style: normal; font-weight: 500; }
+
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: #fff;
+    color: #555;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f0f0f0; color: #1a1a1a; }
+  .btn-primary {
+    background: #1B3A5C;
+    color: #fff;
+    border-color: #1B3A5C;
+  }
+  .btn-primary:hover { background: #14304f; }
+  .btn-copy {
+    background: #fff;
+    color: #1B3A5C;
+    border-color: #1B3A5C;
+  }
+  .btn-copy:hover { background: #EEF2F7; }
+
+  .hashtags {
+    font-size: 12px;
+    color: #1B3A5C;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .progress-bar-wrap {
+    background: #e8ecf1;
+    border-radius: 4px;
+    height: 5px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #1B3A5C;
+    border-radius: 4px;
+    transition: width 0.4s;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Projet Réseaux Sociaux Instagram</h1>
+    <p>Agence Moreau · Mutuelle de Poitiers · Saintes · Juillet – Décembre 2025</p>
+  </div>
+  <div class="header-logo">
+    📍 54 av. Gambetta — 17100 Saintes<br>
+    📞 05 46 74 16 13
+  </div>
+</header>
+
+<div class="legend-bar">
+  <div class="legend-item"><div class="legend-dot" style="background:#7F77DD"></div> Post produit mensuel</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> Conseil & astuce</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div> Vie de l'agence</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div> Actu locale & événement</div>
+</div>
+
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="switchTab('juillet')">Juillet</button>
+  <button class="tab-btn" onclick="switchTab('aout')">Août</button>
+  <button class="tab-btn" onclick="switchTab('septembre')">Septembre</button>
+  <button class="tab-btn" onclick="switchTab('octobre')">Octobre</button>
+  <button class="tab-btn" onclick="switchTab('novembre')">Novembre</button>
+  <button class="tab-btn" onclick="switchTab('decembre')">Décembre</button>
+</div>
+
+<!-- ========== JUILLET ========== -->
+<div id="tab-juillet" class="tab-content active">
+  <div class="month-intro">
+    <strong>Juillet 2025</strong> · 4 posts · Thème principal : Été & Contrat Auto · Publiée par <strong>Sasha</strong> (post produit)
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-juillet" style="width:25%"></div></div>
+
+  <!-- Post 1 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 1er juil.</span>
+        <span class="post-title-head">🚗 Contrat Auto</span>
+      </div>
+      <span class="cat-badge cat-produit">Produit mensuel</span>
+    </div>
+    <div class="post-author">Publiée par : Sasha</div>
+    <div class="post-body">
+      <textarea class="post-text" id="juil-1" oninput="autoSave('juil-1')">🚗 Ce mois-ci, c'est Sasha qui prend la parole !
+
+Chez nous, l'assurance auto ce n'est pas juste une obligation légale. C'est une protection réelle, adaptée à votre usage, votre véhicule et votre budget.
+
+Conducteur occasionnel, jeune conducteur, véhicule de collection… il existe une solution pour chaque profil.
+
+💬 Posez-moi vos questions directement à l'agence, je suis là pour vous guider.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#assuranceauto #Saintes #MutuelleDePoitiers #agencelocale #protectionfamille</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-juil-1">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('juil-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('juil-1', 'juillet')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post 2 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 8 juil.</span>
+        <span class="post-title-head">5 réflexes avant de partir en vacances</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="juil-2" oninput="autoSave('juil-2')">🌴 Vacances approchent… et vos contrats, ils sont à jour ?
+
+Avant de partir, prenez 5 minutes pour vérifier ces réflexes essentiels :
+
+✔ Votre assurance auto couvre-t-elle l'étranger ?
+✔ Votre habitation est-elle protégée en votre absence ?
+✔ Votre complémentaire santé fonctionne-t-elle hors de France ?
+
+Des questions ? On est là avant votre départ.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#assurance #conseilassurance #vacances2025 #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-juil-2">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('juil-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('juil-2', 'juillet')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post 3 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 15 juil.</span>
+        <span class="post-title-head">L'équipe en mode été</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="juil-3" oninput="autoSave('juil-3')">☀️ L'été est là, et l'équipe aussi !
+
+Cet été, Sasha, Mélanie et Simon continuent de vous accueillir à l'agence avec le même sourire — et la même disponibilité.
+
+Nos horaires estivaux :
+🕘 Lundi au vendredi — 9h à 12h / 14h à 17h30
+
+On reste là pour vous, même en juillet.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#agencelocale #Saintes #MutuelleDePoitiers #équipe #proximitéclient</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-juil-3">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('juil-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('juil-3', 'juillet')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post 4 -->
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 22 juil.</span>
+        <span class="post-title-head">Accident de voiture : les bons réflexes</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="juil-4" oninput="autoSave('juil-4')">🚨 Accident de voiture cet été : les bons réflexes à adopter.
+
+On l'espère pour personne, mais mieux vaut être prêt.
+
+1️⃣ Sécurisez les lieux — gilet, triangle de signalisation
+2️⃣ Remplissez le constat amiable avec l'autre conducteur
+3️⃣ Prenez des photos des dégâts et de la scène
+4️⃣ Déclarez le sinistre à votre assurance sous 5 jours ouvrés
+
+En cas de doute, appelez-nous directement. On vous guide.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#sinistre #assuranceauto #conseilassurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-juil-4">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('juil-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('juil-4', 'juillet')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AOÛT ========== -->
+<div id="tab-aout" class="tab-content">
+  <div class="month-intro">
+    <strong>Août 2025</strong> · 4 posts · Thème principal : Rentrée & Logement Étudiant · Publiée par <strong>Mélanie</strong> (post produit)
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-aout" style="width:0%"></div></div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 5 août</span>
+        <span class="post-title-head">Saintes l'été : nos bons plans locaux</span>
+      </div>
+      <span class="cat-badge cat-actu">Actu locale</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="aout-1" placeholder="Texte à rédiger…" oninput="autoSave('aout-1')"></textarea>
+      <div class="hashtags">#Saintes #commerceslocaux #été2025 #MutuelleDePoitiers #agencelocale</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-aout-1">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('aout-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('aout-1', 'aout')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 12 août</span>
+        <span class="post-title-head">🎓 Logement Étudiant</span>
+      </div>
+      <span class="cat-badge cat-produit">Produit mensuel</span>
+    </div>
+    <div class="post-author">Publiée par : Mélanie</div>
+    <div class="post-body">
+      <textarea class="post-text" id="aout-2" oninput="autoSave('aout-2')">🎓 La rentrée approche ! Mélanie vous donne un conseil essentiel.
+
+Votre enfant part étudier ? Son logement doit être assuré — c'est souvent obligatoire et toujours indispensable.
+
+Un contrat étudiant, c'est simple, rapide à mettre en place et très accessible. Ne partez pas sans lui !
+
+💬 Venez me voir à l'agence, on règle ça ensemble en quelques minutes.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#logementétudiant #rentrée2025 #assurancehabitation #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-aout-2">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('aout-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('aout-2', 'aout')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 19 août</span>
+        <span class="post-title-head">Vrai ou faux : idées reçues sur l'assurance habitation</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="aout-3" placeholder="Texte à rédiger…" oninput="autoSave('aout-3')"></textarea>
+      <div class="hashtags">#assurancehabitation #idéesreçues #conseilassurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-aout-3">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('aout-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('aout-3', 'aout')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 26 août</span>
+        <span class="post-title-head">Rentrée : on est là pour vous !</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="aout-4" placeholder="Texte à rédiger…" oninput="autoSave('aout-4')"></textarea>
+      <div class="hashtags">#rentrée2025 #agencelocale #Saintes #MutuelleDePoitiers #proximitéclient</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-aout-4">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('aout-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('aout-4', 'aout')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SEPTEMBRE ========== -->
+<div id="tab-septembre" class="tab-content">
+  <div class="month-intro">
+    <strong>Septembre 2025</strong> · 4 posts · Thème principal : RC Pro & Professionnels · Publiée par <strong>Simon</strong> (post produit)
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-septembre" style="width:0%"></div></div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 2 sept.</span>
+        <span class="post-title-head">💼 RC Pro</span>
+      </div>
+      <span class="cat-badge cat-produit">Produit mensuel</span>
+    </div>
+    <div class="post-author">Publiée par : Simon</div>
+    <div class="post-body">
+      <textarea class="post-text" id="sept-1" oninput="autoSave('sept-1')">💼 Simon met le projecteur sur un contrat souvent sous-estimé : la RC Pro.
+
+Artisan, commerçant, profession libérale… Un seul incident non couvert peut engager votre responsabilité personnelle et financière.
+
+La RC Pro, c'est votre filet de sécurité professionnel. Ne l'ignorez pas.
+
+💬 Je suis disponible pour faire le point sur votre situation et vous proposer la couverture adaptée.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#RCpro #professionnels #assurancepro #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-sept-1">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('sept-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('sept-1', 'septembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 9 sept.</span>
+        <span class="post-title-head">Artisans & commerçants de Saintes : on vous connaît</span>
+      </div>
+      <span class="cat-badge cat-actu">Actu locale</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="sept-2" placeholder="Texte à rédiger…" oninput="autoSave('sept-2')"></textarea>
+      <div class="hashtags">#artisans #commerçantsSaintes #économielocale #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-sept-2">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('sept-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('sept-2', 'septembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 16 sept.</span>
+        <span class="post-title-head">Pourquoi revoir ses contrats chaque année ?</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="sept-3" placeholder="Texte à rédiger…" oninput="autoSave('sept-3')"></textarea>
+      <div class="hashtags">#bilanassurance #conseilassurance #Saintes #MutuelleDePoitiers #rentrée</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-sept-3">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('sept-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('sept-3', 'septembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 23 sept.</span>
+        <span class="post-title-head">Dans les coulisses de l'agence</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="sept-4" placeholder="Texte à rédiger…" oninput="autoSave('sept-4')"></textarea>
+      <div class="hashtags">#agencelocale #coulisses #équipe #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-sept-4">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('sept-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('sept-4', 'septembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== OCTOBRE ========== -->
+<div id="tab-octobre" class="tab-content">
+  <div class="month-intro">
+    <strong>Octobre 2025</strong> · 4 posts · Thème principal : GAV & Protection du quotidien · Publiée par <strong>Noémie</strong> (post produit)
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-octobre" style="width:0%"></div></div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 7 oct.</span>
+        <span class="post-title-head">🛡️ GAV — Garantie Accidents de la Vie</span>
+      </div>
+      <span class="cat-badge cat-produit">Produit mensuel</span>
+    </div>
+    <div class="post-author">Publiée par : Noémie</div>
+    <div class="post-body">
+      <textarea class="post-text" id="oct-1" oninput="autoSave('oct-1')">🛡️ Ce mois-ci, Noémie vous parle d'un contrat discret… mais précieux : la GAV.
+
+La Garantie des Accidents de la Vie couvre les accidents du quotidien : chute, brûlure, accident de sport, de loisir… Ces situations que l'on ne prévoit jamais et qui peuvent tout changer.
+
+Une protection simple, pour vous et votre famille.
+
+💬 Passez à l'agence, je vous explique tout.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#GAV #accidentsdelavie #protectionfamille #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-oct-1">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('oct-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('oct-1', 'octobre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 14 oct.</span>
+        <span class="post-title-head">Accident à la maison : qui prend en charge ?</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="oct-2" placeholder="Texte à rédiger…" oninput="autoSave('oct-2')"></textarea>
+      <div class="hashtags">#GAV #accidentmaison #conseilassurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-oct-2">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('oct-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('oct-2', 'octobre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 21 oct.</span>
+        <span class="post-title-head">Vacances Toussaint : nos conseils sécurité</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="oct-3" placeholder="Texte à rédiger…" oninput="autoSave('oct-3')"></textarea>
+      <div class="hashtags">#Toussaint #habitation #sécurité #conseilassurance #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-oct-3">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('oct-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('oct-3', 'octobre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 28 oct.</span>
+        <span class="post-title-head">Nos valeurs : proximité, écoute, engagement</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="oct-4" placeholder="Texte à rédiger…" oninput="autoSave('oct-4')"></textarea>
+      <div class="hashtags">#valeurs #agencelocale #proximitéclient #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-oct-4">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('oct-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('oct-4', 'octobre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== NOVEMBRE ========== -->
+<div id="tab-novembre" class="tab-content">
+  <div class="month-intro">
+    <strong>Novembre 2025</strong> · 4 posts · Thème principal : Prévoyance · Publiée par <strong>vous</strong> (post produit)
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-novembre" style="width:0%"></div></div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 4 nov.</span>
+        <span class="post-title-head">💙 Prévoyance</span>
+      </div>
+      <span class="cat-badge cat-produit">Produit mensuel</span>
+    </div>
+    <div class="post-author">Publiée par : vous</div>
+    <div class="post-body">
+      <textarea class="post-text" id="nov-1" oninput="autoSave('nov-1')">💙 Ce mois-ci, je souhaitais vous parler d'un sujet qui me tient à cœur : la prévoyance.
+
+On pense rarement à ce qui pourrait nous arriver. Et pourtant, une maladie, un accident, un arrêt de travail… peuvent fragiliser toute une famille en quelques semaines.
+
+La prévoyance, c'est anticiper pour protéger ceux que vous aimez. C'est le contrat que l'on ne regrette jamais d'avoir souscrit.
+
+💬 Parlons-en ensemble, sans engagement. Je suis là pour vous.
+
+📞 05 46 74 16 13
+📧 agence.moreau@mutuelledepoitiers.fr
+📍 54 avenue Gambetta — 17100 Saintes</textarea>
+      <div class="hashtags">#prévoyance #protectionfamille #assurancevie #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status ready" id="status-nov-1">✓ Texte validé</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('nov-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('nov-1', 'novembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 11 nov.</span>
+        <span class="post-title-head">Arrêt maladie : qui paie quand on ne travaille plus ?</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="nov-2" placeholder="Texte à rédiger…" oninput="autoSave('nov-2')"></textarea>
+      <div class="hashtags">#prévoyance #arrêtmaladie #conseilassurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-nov-2">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('nov-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('nov-2', 'novembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 18 nov.</span>
+        <span class="post-title-head">L'agence fête ses X ans à Saintes</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="nov-3" placeholder="À personnaliser avec l'ancienneté réelle de l'agence…" oninput="autoSave('nov-3')"></textarea>
+      <div class="hashtags">#agencelocale #anniversaire #Saintes #MutuelleDePoitiers #merci</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-nov-3">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('nov-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('nov-3', 'novembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 25 nov.</span>
+        <span class="post-title-head">Black Friday : les vraies protections ne sont pas en promo</span>
+      </div>
+      <span class="cat-badge cat-actu">Actu locale</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="nov-4" placeholder="Texte à rédiger…" oninput="autoSave('nov-4')"></textarea>
+      <div class="hashtags">#BlackFriday #assurance #conseilassurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-nov-4">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('nov-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('nov-4', 'novembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DÉCEMBRE ========== -->
+<div id="tab-decembre" class="tab-content">
+  <div class="month-intro">
+    <strong>Décembre 2025</strong> · 4 posts · Thème principal : Fêtes & Bilan annuel
+  </div>
+  <div class="progress-label">Avancement du mois</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-decembre" style="width:0%"></div></div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 1 · 2 déc.</span>
+        <span class="post-title-head">Marché de Noël de Saintes : on y sera !</span>
+      </div>
+      <span class="cat-badge cat-actu">Actu locale</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="dec-1" placeholder="Texte à rédiger…" oninput="autoSave('dec-1')"></textarea>
+      <div class="hashtags">#marchédeNoël #Saintes #agencelocale #MutuelleDePoitiers #fêtes</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-dec-1">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('dec-1')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('dec-1', 'decembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 2 · 9 déc.</span>
+        <span class="post-title-head">Cadeaux de Noël : pensez à assurer vos achats high-tech</span>
+      </div>
+      <span class="cat-badge cat-conseil">Conseil</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="dec-2" placeholder="Texte à rédiger…" oninput="autoSave('dec-2')"></textarea>
+      <div class="hashtags">#Noël #hightech #assurancehabitation #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-dec-2">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('dec-2')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('dec-2', 'decembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 3 · 16 déc.</span>
+        <span class="post-title-head">L'équipe vous souhaite de belles fêtes</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="dec-3" placeholder="Texte à rédiger…" oninput="autoSave('dec-3')"></textarea>
+      <div class="hashtags">#bonnesfêtes #équipe #agencelocale #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-dec-3">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('dec-3')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('dec-3', 'decembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-meta">
+        <span class="post-week">Semaine 4 · 30 déc.</span>
+        <span class="post-title-head">Bonne année ! Et si on faisait le point sur vos contrats ?</span>
+      </div>
+      <span class="cat-badge cat-agence">Vie de l'agence</span>
+    </div>
+    <div class="post-body">
+      <textarea class="post-text" id="dec-4" placeholder="Texte à rédiger…" oninput="autoSave('dec-4')"></textarea>
+      <div class="hashtags">#bonneannée2026 #bilanannuel #assurance #Saintes #MutuelleDePoitiers</div>
+      <div class="post-footer">
+        <span class="post-status" id="status-dec-4">À rédiger</span>
+        <div class="btn-group">
+          <button class="btn btn-copy" onclick="copyText('dec-4')">Copier</button>
+          <button class="btn btn-primary" onclick="markDone('dec-4', 'decembre')">Marquer publié</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const months = {
+  'juillet':   ['juil-1','juil-2','juil-3','juil-4'],
+  'aout':      ['aout-1','aout-2','aout-3','aout-4'],
+  'septembre': ['sept-1','sept-2','sept-3','sept-4'],
+  'octobre':   ['oct-1','oct-2','oct-3','oct-4'],
+  'novembre':  ['nov-1','nov-2','nov-3','nov-4'],
+  'decembre':  ['dec-1','dec-2','dec-3','dec-4']
+};
+
+const published = {};
+
+function switchTab(month) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + month).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function autoSave(id) {
+  const el = document.getElementById(id);
+  const statusEl = document.getElementById('status-' + id);
+  if (el && el.value.trim() && statusEl && !statusEl.classList.contains('done')) {
+    statusEl.textContent = '✎ En cours de rédaction';
+    statusEl.className = 'post-status ready';
+  }
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.value.trim()) { alert('Aucun texte à copier.'); return; }
+  navigator.clipboard.writeText(el.value).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copié !';
+    setTimeout(() => btn.textContent = 'Copier', 1800);
+  });
+}
+
+function markDone(id, month) {
+  published[id] = true;
+  const statusEl = document.getElementById('status-' + id);
+  if (statusEl) {
+    statusEl.textContent = '✓ Publié';
+    statusEl.className = 'post-status done';
+  }
+  updateProgress(month);
+}
+
+function updateProgress(month) {
+  const ids = months[month];
+  const done = ids.filter(id => published[id]).length;
+  const pct = Math.round((done / ids.length) * 100);
+  const bar = document.getElementById('prog-' + month);
+  if (bar) bar.style.width = pct + '%';
+}
+</script>
+</body>
+</html>
